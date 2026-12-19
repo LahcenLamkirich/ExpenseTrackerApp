@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flossi/core/theme/app_theme.dart';
 import 'package:flossi/core/theme/app_typography.dart';
+import 'package:flossi/core/widgets/common.dart';
 import 'package:flossi/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
@@ -82,15 +83,7 @@ class _SplashGateState extends State<SplashGate> with SingleTickerProviderStateM
                     height: _tileSize,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(color: c.accent, borderRadius: BorderRadius.circular(_tileSize * 0.3)),
-                    child: Text(
-                      'f',
-                      style: AppTypography.headlineMd.copyWith(
-                        color: c.onAccent,
-                        fontWeight: FontWeight.w800,
-                        fontSize: _tileSize * 0.71,
-                        height: 1,
-                      ),
-                    ),
+                    child: FlossiMonogram(fontSize: _tileSize * 0.71, color: c.onAccent),
                   ),
                   Positioned(
                     bottom: 72,

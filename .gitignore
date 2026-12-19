@@ -49,3 +49,6 @@ app.*.map.json
 
 # Local tooling
 .sf/
+
+# Marketing videos and images (large, not part of the app)
+Reel/

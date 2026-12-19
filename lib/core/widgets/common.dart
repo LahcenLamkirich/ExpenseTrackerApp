@@ -149,7 +149,40 @@ class AppProgressBar extends StatelessWidget {
   }
 }
 
-/// Flossi wordmark: lime rounded tile with an "f" and the product name.
+/// The "f." monogram from the app icon: an f with a round dot on its baseline.
+/// Always laid out left to right, so the dot stays after the f in Arabic too.
+class FlossiMonogram extends StatelessWidget {
+  const FlossiMonogram({required this.fontSize, required this.color, super.key});
+
+  final double fontSize;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    final dot = fontSize * 0.16;
+    return Text.rich(
+      TextSpan(
+        text: 'f',
+        children: [
+          WidgetSpan(
+            alignment: PlaceholderAlignment.baseline,
+            baseline: TextBaseline.alphabetic,
+            child: Container(
+              width: dot,
+              height: dot,
+              margin: EdgeInsets.only(left: fontSize * 0.02),
+              decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+            ),
+          ),
+        ],
+      ),
+      textDirection: TextDirection.ltr,
+      style: AppTypography.headlineMd.copyWith(color: color, fontWeight: FontWeight.w800, fontSize: fontSize, height: 1),
+    );
+  }
+}
+
+/// Flossi wordmark: lime rounded tile with the "f." monogram and the product name.
 class FlossiLogo extends StatelessWidget {
   const FlossiLogo({required this.name, super.key, this.size = 32});
 
@@ -170,15 +203,7 @@ class FlossiLogo extends StatelessWidget {
             height: size,
             alignment: Alignment.center,
             decoration: BoxDecoration(color: c.accent, borderRadius: BorderRadius.circular(size * 0.32)),
-            child: Text(
-              'f',
-              style: AppTypography.headlineMd.copyWith(
-                color: c.onAccent,
-                fontWeight: FontWeight.w800,
-                fontSize: size * 0.7,
-                height: 1,
-              ),
-            ),
+            child: FlossiMonogram(fontSize: size * 0.7, color: c.onAccent),
           ),
           const SizedBox(width: Space.sm),
           Text(name, style: AppTypography.headlineSm.copyWith(color: c.ink, fontWeight: FontWeight.w800)),

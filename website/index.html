@@ -135,6 +135,8 @@
   .s-status .sig i { width: 3px; background: currentColor; border-radius: 1px; }
   .s-top { display: flex; align-items: center; justify-content: space-between; padding: 0 4px; }
   .s-top .brand { font-size: 16px; gap: 7px; }
+  /* The round dot after the f: sits on the text baseline, 0.16em like the app icon. */
+  .tile .dot { display: inline-block; width: .16em; height: .16em; margin-left: .02em; border-radius: 50%; background: currentColor; }
   .s-top .tile { width: 24px; height: 24px; font-size: 17px; border-radius: 8px; }
   .s-chip { font-size: 12px; font-weight: 700; background: var(--recess); border-radius: var(--r-pill); padding: 6px 10px; }
   .s-greet { padding: 14px 4px 10px; }
@@ -310,7 +312,7 @@
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Flossi home"><span class="tile" aria-hidden="true">f</span>Flossi</a>
+    <a class="brand" href="#top" aria-label="Flossi home"><span class="tile" aria-hidden="true"><span>f<i class="dot"></i></span></span>Flossi</a>
     <nav class="nav-links" aria-label="Sections">
       <a href="#try">Try it</a>
       <a href="#features">Features</a>
@@ -352,7 +354,7 @@
             <span class="icons"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span><span class="batt"></span></span>
           </div>
           <div class="s-top">
-            <span class="brand"><span class="tile" aria-hidden="true">f</span>Flossi</span>
+            <span class="brand"><span class="tile" aria-hidden="true"><span>f<i class="dot"></i></span></span>Flossi</span>
             <span class="s-chip">🇲🇦 MAD</span>
           </div>
           <div class="s-greet"><small>Wednesday, 28 October</small><b>Good morning</b></div>
@@ -574,7 +576,7 @@
 
 <footer>
   <div class="wrap">
-    <span class="brand" style="font-size:17px"><span class="tile" aria-hidden="true" style="width:26px;height:26px;font-size:18px;border-radius:9px">f</span>Flossi</span>
+    <span class="brand" style="font-size:17px"><span class="tile" aria-hidden="true" style="width:26px;height:26px;font-size:18px;border-radius:9px"><span>f<i class="dot"></i></span></span>Flossi</span>
     <span>© 2026 Flossi</span>
   </div>
 </footer>
